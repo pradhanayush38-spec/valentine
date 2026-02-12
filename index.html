@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You ❤️</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Pacifico&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Script (deferred so buttons always work) -->
+
+</head>
+
+<body>
+
+<!-- ================= SCENE 1 ================= -->
+<div class="screen active" id="scene1">
+  <div class="bg-hearts">
+    <span style="top:20%;left:30%"></span>
+    <span style="top:55%;left:70%"></span>
+  </div>
+
+  <div class="valentine-card">
+    <img src="assets/cute-sorry.gif" alt="Sorry gif">
+    <h1>Mero Ashuleee ❤️</h1>
+    <p>Please give me a moment to say something.</p>
+
+    <button class="next-btn" onclick="nextScreen(2)">
+      <span>❤️</span><span>Next</span>
+    </button>
+  </div>
+</div>
+
+<!-- ================= SCENE 2 ================= -->
+<div class="screen" id="scene2">
+  <div class="bg-hearts">
+    <span style="top:30%;left:20%"></span>
+    <span style="top:60%;left:75%"></span>
+  </div>
+
+  <div class="valentine-card">
+    <img src="assets/sad-cat.gif" alt="Sad gif">
+    <p>I know I have hurt you… and I feel really bad about it.</p>
+
+    <button class="next-btn" onclick="nextScreen(3)">
+      <span>❤️</span><span>Next</span>
+    </button>
+  </div>
+</div>
+
+<!-- ================= SCENE 3 ================= -->
+<div class="screen" id="scene3">
+  <div class="valentine-card">
+    <h1>I want to tell you this that...</h1>
+
+    <div class="slide-btn pink" onclick="this.classList.add('revealed')">
+      <div class="slide-inner">
+        <div class="slide-front">Click here</div>
+        <div class="slide-back">I promise I’ll be better for you.</div>
+      </div>
+    </div>
+
+    <div class="slide-btn yellow" onclick="this.classList.add('revealed')">
+      <div class="slide-inner">
+        <div class="slide-front">Click here</div>
+        <div class="slide-back">Please forgive me… You mean so much to me. </div>
+      </div>
+    </div>
+
+    <div class="slide-btn blue" onclick="this.classList.add('revealed')">
+      <div class="slide-inner">
+        <div class="slide-front">Click here</div>
+        <div class="slide-back">I will never ever leave you. I promise. </div>
+      </div>
+    </div>
+
+    <button class="next-btn" onclick="nextScreen(4)">
+      <span>❤️</span><span>Next</span>
+    </button>
+  </div>
+</div>
+
+<!-- ================= SCENE 4 ================= -->
+<div class="screen" id="scene4">
+  <div class="valentine-card">
+    <h1>From my heart…</h1>
+    <p>Tap to open the letter</p>
+
+    <button class="letter-btn" onclick="openLetter()">💌</button>
+  </div>
+</div>
+
+<!-- Letter overlay -->
+<div class="overlay" id="overlay" onclick="closeLetter()"></div>
+
+<div class="letter" id="letter">
+  <h1>I’m Sorry</h1>
+  <p>
+    For hurting you. For making you feel down and unloved. For not understanding the value of the love you had shown me.  <br><br>
+    I Love you my babyy. My love. I really love you. I love you from the deepest corner of my heart. <br><br>
+    You matter to me more than I always manage to show. I promise to listen, to grow, and to be better every day. I Love you my babyy.
+  </p>
+
+  <div class="letter-actions">
+    <div class="text-btn" onclick="closeLetter()">Close</div>
+    <button class="next-btn" onclick="closeLetter(); nextScreen(5)">
+      <span>❤️</span><span>Next</span>
+    </button>
+  </div>
+</div>
+
+<!-- ================= SCENE 5 ================= -->
+<div class="screen" id="scene5">
+  <div class="valentine-card">
+    <h1>Will you forgive me?</h1>
+    <p>Pleaseee...</p>
+
+    <button class="yes-btn" onclick="forgive()">
+      <span>❤️</span><span>Yes</span>
+    </button>
+  </div>
+</div>
+
+<!-- Scene 5 popup -->
+<div class="overlay-dark" id="overlayDark"></div>
+
+<div class="fireworks" id="fireworks"></div>
+
+<div class="center-message" id="message">
+  <h1>Yayyy 💖</h1>
+  <p>I love you my babyyy…</p>
+
+  <button class="next-btn" onclick="goToScene6()">
+    <span>❤️</span><span>Next</span>
+  </button>
+</div>
+
+<!-- ================= SCENE 6 ================= -->
+<div class="screen" id="scene6">
+
+  <div class="bg-hearts">
+    <span style="top:25%;left:35%"></span>
+    <span style="top:60%;left:65%"></span>
+  </div>
+
+  <!-- Scene 6 popup -->
+  <div class="scene6-popup" id="scene6Popup">
+    <div class="scene6-popup-text">
+      As today is Valentine’s Day,<br>
+      let me tell you this.
+    </div>
+  </div>
+
+  <!-- Envelope -->
+  <div class="scene6-envelope" id="scene6Env">
+    <div class="env-body"></div>
+    <div class="env-bottom"></div>
+    <div class="env-flap"></div>
+    <div class="env-heart"></div>
+
+    <div class="scene6-letter">
+      <h1>My love</h1>
+      <p>
+        You fill my heart and my mind. You are always there in my heart. I always love you. I love you a lotttttt.<br><br>
+        There has never been and never shall be a person as important and as loved as you in my heart. No one can ever come near you in my heart much over to replace you. <br><br>
+        With you in my life I feel happy. I feel joy. I feel wanting to live another day just to see you. I feel safe. I feel home. I feel loved. <br>
+        Thank You for being in my life.
+      </p>
+
+      <button class="next-btn" onclick="goToScene7()">
+        <span>❤️</span><span>Next</span>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ================= SCENE 7 ================= -->
+<div class="screen" id="scene7">
+
+  <div class="valentine-card">
+
+    <!-- Revealing lines -->
+    <div class="line hidden">After everything we’ve been through…</div>
+    <div class="line hidden">The mistakes.</div>
+    <div class="line hidden">The learning.</div>
+    <div class="line hidden">The healing.</div>
+    <div class="line hidden">My heart never stopped choosing you.</div>
+    <div class="line hidden">With you, love feels calm.</div>
+    <div class="line hidden">It feels safe.</div>
+    <div class="line hidden">And that’s how I know it’s real.</div>
+<button class="next-btn" onclick="goToScene8()">
+    <span>❤️</span> <span>Next</span>
+</button>
+      </div>
+      </div>
+
+<!--==================Scene 8====================-->
+<div class="screen" id="scene8">
+    <div class="bg-hearts">
+    <span style="top:30%;left:20%"></span>
+    <span style="top:60%;left:75%"></span>
+  </div>
+    <div class="valentine-card">
+          <img src="assets/proposal.gif" >
+        <h1> Will you be my Valentine, my love?</h1>
+
+        <div class="buttons">
+            <button id="yesBtn" class="yes-btn" onclick="showLoveCard()">Yes</button>
+            <button id="noBtn" class="no-btn">No</button>
+        </div>
+
+        <div id="loveCard" class="love-card">
+            <h1> I knew it that you would accept me my babyyy..hehe. I love you sooo much babyy. I love you.</h1>
+
+        </div>
+</div>
+</div>
+ <script src="script.js"></script>
+
+</body>
+</html>
+

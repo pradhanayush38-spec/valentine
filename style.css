@@ -1,0 +1,467 @@
+/* ================= GLOBAL ================= */
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  font-family:'Fredoka',sans-serif;
+  background:linear-gradient(180deg,#fff0f5,#f3e9ff);
+}
+
+/* ================= SCREEN SYSTEM ================= */
+.screen{
+  position:absolute;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+.screen.active{display:flex}
+
+/* ================= BACKGROUND HEARTS ================= */
+.bg-hearts{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+.bg-hearts span{
+  position:absolute;
+  width:46px;
+  height:46px;
+  background:rgba(255,150,185,.45);
+  transform:rotate(45deg);
+  filter:blur(7px);
+  opacity:.9;
+  animation:floatBg 45s linear infinite;
+}
+.bg-hearts span::before,
+.bg-hearts span::after{
+  content:"";
+  position:absolute;
+  width:46px;
+  height:46px;
+  background:inherit;
+  border-radius:50%;
+}
+.bg-hearts span::before{top:-23px}
+.bg-hearts span::after{left:-23px}
+
+@keyframes floatBg{
+  from{transform:rotate(45deg) translateY(0)}
+  to{transform:rotate(45deg) translateY(-90px)}
+}
+
+/* ================= CARD ================= */
+.valentine-card{
+  position:relative;
+  z-index:2;
+  width:92%;
+  max-width:380px;
+  padding:46px 44px;
+  border-radius:28px;
+  background:rgba(255,255,255,0.9);
+  text-align:center;
+  box-shadow:
+    0 60px 120px rgba(200,80,120,.45),
+    0 25px 45px rgba(200,80,120,.3),
+    inset 0 0 45px rgba(255,220,235,.95);
+  backdrop-filter:blur(10px);
+}
+
+.valentine-card img{
+  width:140px;
+  margin-bottom:14px;
+}
+
+h1{
+  font-family:'Pacifico',cursive;
+  color:#e06a8c;
+  margin-bottom:8px;
+}
+
+p{
+  font-size:1.05rem;
+  line-height:1.45;
+  color:#6a4a5a;
+  margin:0;
+}
+
+/* ================= BUTTONS ================= */
+.next-btn,
+.yes-btn{
+  margin-top:22px;
+  padding:14px 32px;
+  border-radius:999px;
+  border:none;
+  cursor:pointer;
+  background:linear-gradient(180deg,#ffe8f0,#f7c8d8);
+  font-size:1.05rem;
+  color:#7a2e45;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  box-shadow:0 6px 14px rgba(200,80,120,.25);
+}
+
+.next-btn span:first-child,
+.yes-btn span:first-child{
+  font-size:1.5rem;
+  animation:beat 1.4s infinite;
+}
+
+@keyframes beat{
+  0%{transform:scale(1)}
+  30%{transform:scale(1.15)}
+  60%{transform:scale(1)}
+}
+
+/* ================= SLIDE BUTTONS (SCENE 3) ================= */
+.slide-btn{
+  position:relative;
+  width:100%;
+  height:56px;
+  border-radius:999px;
+  overflow:hidden;
+  margin-top:16px;
+  cursor:pointer;
+}
+.slide-inner{
+  position:absolute;
+  inset:0;
+  display:flex;
+  transition:transform .6s ease;
+}
+.slide-btn.revealed .slide-inner{
+  transform:translateX(-100%);
+}
+.slide-front,
+.slide-back{
+  min-width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+}
+
+.pink{background:rgba(255,182,193,.55)}
+.yellow{background:rgba(255,236,170,.55)}
+.blue{background:rgba(180,220,255,.55)}
+
+/* ================= LETTER (SCENE 4) ================= */
+.letter-btn{
+  font-size:3rem;
+  background:none;
+  border:none;
+  cursor:pointer;
+  margin-top:18px;
+}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.35);
+  backdrop-filter:blur(6px);
+  opacity:0;
+  visibility:hidden;
+  transition:.4s;
+  z-index:10;
+}
+.overlay.show{opacity:1;visibility:visible}
+
+.letter{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(.9);
+  width:90%;
+  max-width:360px;
+  background:#fffdf8;
+  border-radius:24px;
+  padding:28px;
+  opacity:0;
+  visibility:hidden;
+  transition:.45s;
+  z-index:11;
+}
+.letter.show{
+  opacity:1;
+  visibility:visible;
+  transform:translate(-50%,-50%) scale(1);
+}
+
+.letter-actions{
+  display:flex;
+  justify-content:space-between;
+  margin-top:20px;
+}
+
+.text-btn{
+  cursor:pointer;
+  color:#b35c7b;
+}
+
+/* ================= SCENE 5 POPUP & FIREWORKS ================= */
+.overlay-dark{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.72);
+  backdrop-filter:blur(6px);
+  opacity:0;
+  visibility:hidden;
+  transition:.5s;
+  z-index:18;
+}
+.overlay-dark.show{opacity:1;visibility:visible}
+
+.center-message{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  display:none;
+  z-index:25;
+}
+.center-message.show{display:block}
+
+.center-message h1,
+.center-message p{
+  color:#fff;
+  text-shadow:
+    0 0 12px rgba(0,0,0,.6),
+    0 8px 22px rgba(0,0,0,.55);
+}
+
+.fireworks{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:19;
+}
+.firework{
+  position:absolute;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  animation:fly 1.3s ease-out forwards;
+}
+@keyframes fly{
+  from{opacity:1}
+  to{transform:translate(var(--x),var(--y));opacity:0}
+}
+
+/* ================= SCENE 6 ================= */
+.scene6-popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  visibility:hidden;
+  transition:.5s;
+  z-index:30;
+}
+.scene6-popup.show{opacity:1;visibility:visible}
+
+.scene6-popup-text{
+  color:#fff;
+  font-size:1.4rem;
+  text-align:center;
+  line-height:1.6;
+  text-shadow:
+    0 0 12px rgba(0,0,0,.6),
+    0 8px 22px rgba(0,0,0,.55);
+}
+
+/* Envelope */
+.scene6-envelope{
+  position:relative;
+  width:300px;
+  height:200px;
+  cursor:pointer;
+  z-index:2;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+}
+.env-body{
+  position:absolute;
+  inset:0;
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 22px 45px rgba(0,0,0,.25);
+}
+.env-bottom{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:55%;
+  background:#fff;
+  clip-path:polygon(0 100%,50% 0,100% 100%);
+}
+.env-flap{
+  position:absolute;
+  top:0;
+  width:100%;
+  height:55%;
+  background:linear-gradient(to bottom,#ededed,#fff);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;
+  transition:.7s ease;
+  z-index:3;
+}
+.env-heart{
+  position:absolute;
+  top:52%;
+  left:50%;
+  transform:translate(-50%,-50%) rotate(45deg);
+  width:22px;
+  height:22px;
+  background:#e63946;
+  z-index:4;
+}
+.env-heart::before,
+.env-heart::after{
+  content:"";
+  position:absolute;
+  width:22px;
+  height:22px;
+  background:#e63946;
+  border-radius:50%;
+}
+.env-heart::before{top:-11px}
+.env-heart::after{left:-11px}
+
+.scene6-letter{
+  position:absolute;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%) translateY(120%);
+  width:300px;
+  max-height:65vh;
+  background:#fff;
+  padding:34px 30px;
+  border-radius:16px;
+  box-shadow:0 28px 65px rgba(0,0,0,.35);
+  opacity:0;
+  overflow-y:auto;
+  transition:transform .9s ease, opacity .6s ease;
+  z-index:5;
+}
+
+.scene6-envelope.open .env-flap{transform:rotate(-180deg)}
+.scene6-envelope.open .env-heart{opacity:0}
+.scene6-envelope.open .scene6-letter{
+  transform:translateX(-50%) translateY(-10%);
+  opacity:1;
+}
+
+/* ================= SCENE 8 ================= */
+
+.line,
+.question{
+  font-size:1.05rem;
+  color:#6a4a5a;
+  margin-bottom:12px;
+  opacity:0;
+  transform:translateY(8px);
+  transition:opacity .6s ease, transform .6s ease;
+}
+
+.question{
+  font-family:'Pacifico',cursive;
+  font-size:1.4rem;
+  color:#e06a8c;
+  margin-top:18px;
+}
+
+.line.show,
+.question.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Scene 7 animated buttons only */
+#scene7 .buttons{
+  margin-top:26px;
+  display:flex;
+  gap:18px;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .6s ease;
+}
+
+#scene7 .buttons.show{
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* Scene 8 normal buttons */
+#scene8 .buttons{
+  margin-top:26px;
+  display:flex;
+  gap:18px;
+  justify-content:center;
+}
+
+.buttons.show{
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* YES button (uses existing .yes-btn base styles) */
+.yes-btn{
+  transition:transform .5s cubic-bezier(0.25,1,0.5,1);
+}
+
+/* NO button (Scene 7 behavior) */
+.no-btn{
+  padding:14px 34px;
+  border:none;
+  border-radius:999px;
+  background:rgba(255,255,255,.75);
+  color:#6a4a5a;
+  font-size:1.05rem;
+  cursor:pointer;
+  box-shadow:0 6px 14px rgba(0,0,0,.12);
+  transition:all .45s cubic-bezier(0.25,1,0.5,1);
+}
+#scene8 .valentine-card{
+position: relative;
+}
+
+.love-card{
+position:fixed;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+background: rgba(0,0,0,0.75);
+opacity:0;
+visibility:hidden;
+transition:opacity .4s ease;
+z-index:9999;
+}
+
+.love-card.show{
+opacity:1;
+visibility:visible;
+}
+
+.love-card h1{
+background:white;
+padding:40px 60px;
+border-radius:25px;
+font-family:'pacifico' ,cursive;
+color:#e06a8c;
+box-shadow:0 25px 60px rgba(0,0,0,.4);
+}
